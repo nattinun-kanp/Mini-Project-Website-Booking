@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concert Booking - ยืนยันการจอง</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1 class="logo">🎵 Concert Booking</h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html">หน้าแรก</a></li>
+                    <li><a href="#" class="active">ยืนยันการจอง</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="confirm-main">
+        <div class="container">
+            <div class="success-message">
+                <div class="success-icon">✅</div>
+                <h2>การจองสำเร็จ!</h2>
+                <p>ขอบคุณที่ใช้บริการ Concert Booking</p>
+            </div>
+
+            <div class="booking-confirmation">
+                <div class="booking-id-section">
+                    <h3>หมายเลขการจอง</h3>
+                    <div class="booking-id" id="booking-id">CB-XXXXXX</div>
+                    <p class="booking-note">กรุณาเก็บหมายเลขการจองนี้ไว้เป็นหลักฐาน</p>
+                </div>
+
+                <div class="confirmation-details">
+                    <h3>รายละเอียดการจอง</h3>
+                    
+                    <div class="detail-section">
+                        <h4>🎵 ข้อมูลคอนเสิร์ต</h4>
+                        <div class="detail-grid">
+                            <div class="detail-item">
+                                <span class="label">ชื่อคอนเสิร์ต:</span>
+                                <span class="value" id="confirm-event-name">-</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">วันที่และเวลา:</span>
+                                <span class="value" id="confirm-showtime">-</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">สถานที่:</span>
+                                <span class="value" id="confirm-venue">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4>🎫 ข้อมูลที่นั่ง</h4>
+                        <div class="detail-grid">
+                            <div class="detail-item">
+                                <span class="label">ที่นั่ง:</span>
+                                <span class="value" id="confirm-seats">-</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">จำนวนบัตร:</span>
+                                <span class="value" id="confirm-ticket-count">-</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">ราคารวม:</span>
+                                <span class="value price" id="confirm-total-price">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4>👤 ข้อมูลผู้จอง</h4>
+                        <div class="detail-grid">
+                            <div class="detail-item">
+                                <span class="label">ชื่อ-นามสกุล:</span>
+                                <span class="value" id="confirm-fullname">-</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">อีเมล:</span>
+                                <span class="value" id="confirm-email">-</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">เบอร์โทรศัพท์:</span>
+                                <span class="value" id="confirm-phone">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4>💳 ข้อมูลการชำระเงิน</h4>
+                        <div class="detail-grid">
+                            <div class="detail-item">
+                                <span class="label">บัตรเครดิต:</span>
+                                <span class="value" id="confirm-card-number">-</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">ชื่อผู้ถือบัตร:</span>
+                                <span class="value" id="confirm-cardholder">-</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">สถานะการชำระ:</span>
+                                <span class="value success">ชำระเงินสำเร็จ</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="important-notes">
+                    <h4>📋 ข้อมูลสำคัญ</h4>
+                    <ul>
+                        <li>กรุณานำหมายเลขการจองมาแสดงในวันงาน</li>
+                        <li>บัตรจะถูกส่งไปยังอีเมลที่ระบุภายใน 24 ชั่วโมง</li>
+                        <li>หากต้องการยกเลิกการจอง กรุณาติดต่อก่อนวันงาน 7 วัน</li>
+                        <li>ไม่อนุญาตให้นำอาหาร เครื่องดื่ม หรือกล้องถ่ายรูปเข้าไปในงาน</li>
+                    </ul>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn-secondary" onclick="printBooking()">🖨️ พิมพ์ใบจอง</button>
+                    <button class="btn-primary" onclick="goHome()">🏠 กลับหน้าแรก</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Concert Booking. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/app.js"></script>
+</body>
+</html>

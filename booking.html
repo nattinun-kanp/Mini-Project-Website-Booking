@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concert Booking - จองบัตร</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1 class="logo">🎵 Concert Booking</h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html">หน้าแรก</a></li>
+                    <li><a href="#" class="active">จองบัตร</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="booking-main">
+        <div class="container">
+            <div class="booking-header">
+                <h2 id="event-title">จองบัตรคอนเสิร์ต</h2>
+                <div class="booking-steps">
+                    <div class="step active" data-step="1">1. เลือกที่นั่ง</div>
+                    <div class="step" data-step="2">2. ข้อมูลผู้จอง</div>
+                    <div class="step" data-step="3">3. ชำระเงิน</div>
+                </div>
+            </div>
+
+            <!-- Step 1: Seat Selection -->
+            <div class="booking-step" id="step-1">
+                <div class="booking-content">
+                    <div class="seat-selection">
+                        <h3>เลือกรอบการแสดง</h3>
+                        <form id="showtime-form">
+                            <select id="showtime-select" name="showtime" required>
+                                <option value="">เลือกรอบการแสดง</option>
+                                <option value="2024-12-15-19:00">15 ธ.ค. 2024 - 19:00 น.</option>
+                                <option value="2024-12-16-19:00">16 ธ.ค. 2024 - 19:00 น.</option>
+                                <option value="2024-12-22-18:00">22 ธ.ค. 2024 - 18:00 น.</option>
+                                <option value="2024-12-23-18:00">23 ธ.ค. 2024 - 18:00 น.</option>
+                            </select>
+                        </form>
+
+                        <h3>เลือกที่นั่ง</h3>
+                        <div class="stage">🎤 STAGE 🎤</div>
+                        
+                        <div class="seat-map">
+                            <div class="zone" data-zone="VIP" data-price="5000">
+                                <h4>VIP Zone - 5,000 บาท</h4>
+                                <div class="seat-grid vip-grid"></div>
+                            </div>
+                            
+                            <div class="zone" data-zone="A" data-price="3500">
+                                <h4>Zone A - 3,500 บาท</h4>
+                                <div class="seat-grid zone-a-grid"></div>
+                            </div>
+                            
+                            <div class="zone" data-zone="B" data-price="2500">
+                                <h4>Zone B - 2,500 บาท</h4>
+                                <div class="seat-grid zone-b-grid"></div>
+                            </div>
+                        </div>
+
+                        <div class="seat-legend">
+                            <div class="legend-item">
+                                <div class="seat available"></div>
+                                <span>ว่าง</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="seat selected"></div>
+                                <span>เลือกแล้ว</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="seat occupied"></div>
+                                <span>ไม่ว่าง</span>
+                            </div>
+                        </div>
+
+                        <div class="booking-summary">
+                            <h4>สรุปการจอง</h4>
+                            <div id="selected-seats">ยังไม่ได้เลือกที่นั่ง</div>
+                            <div id="total-price">ราคารวม: 0 บาท</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="step-actions">
+                    <button type="button" class="btn-secondary" onclick="goHome()">กลับ</button>
+                    <button type="button" class="btn-primary" onclick="nextStep(2)" disabled id="next-step-1">ถัดไป</button>
+                </div>
+            </div>
+
+            <!-- Step 2: Customer Information -->
+            <div class="booking-step" id="step-2" style="display: none;">
+                <div class="booking-content">
+                    <h3>ข้อมูลผู้จอง</h3>
+                    <form id="customer-form">
+                        <div class="form-group">
+                            <label for="fullname">ชื่อ-นามสกุล *</label>
+                            <input type="text" id="fullname" name="fullname" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">อีเมล *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">เบอร์โทรศัพท์ *</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="id-number">เลขบัตรประชาชน *</label>
+                            <input type="text" id="id-number" name="id-number" maxlength="13" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="step-actions">
+                    <button type="button" class="btn-secondary" onclick="prevStep(1)">ย้อนกลับ</button>
+                    <button type="button" class="btn-primary" onclick="nextStep(3)" disabled id="next-step-2">ถัดไป</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Payment Information -->
+            <div class="booking-step" id="step-3" style="display: none;">
+                <div class="booking-content">
+                    <h3>ข้อมูลการชำระเงิน</h3>
+                    <form id="payment-form">
+                        <div class="form-group">
+                            <label for="card-number">หมายเลขบัตรเครดิต *</label>
+                            <input type="text" id="card-number" name="card-number" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="expiry-date">วันหมดอายุ *</label>
+                                <input type="text" id="expiry-date" name="expiry-date" placeholder="MM/YY" maxlength="5" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="cvv">CVV *</label>
+                                <input type="text" id="cvv" name="cvv" placeholder="123" maxlength="3" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="cardholder-name">ชื่อผู้ถือบัตร *</label>
+                            <input type="text" id="cardholder-name" name="cardholder-name" required>
+                        </div>
+                    </form>
+
+                    <div class="final-summary">
+                        <h4>สรุปการจองทั้งหมด</h4>
+                        <div id="final-booking-details"></div>
+                    </div>
+                </div>
+                <div class="step-actions">
+                    <button type="button" class="btn-secondary" onclick="prevStep(2)">ย้อนกลับ</button>
+                    <button type="button" class="btn-primary" onclick="confirmBooking()" disabled id="confirm-booking">ยืนยันการจอง</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Concert Booking. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
